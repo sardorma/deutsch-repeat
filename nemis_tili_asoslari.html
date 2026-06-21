@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deutsch — Nemis tili asoslari (A1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cover:#16332E;
+    --cover-dark:#0E211D;
+    --paper:#F8F4E9;
+    --paper-deep:#F1EADA;
+    --line:#DCD0B2;
+    --ink:#1F2A24;
+    --muted:#736C58;
+    --gold:#B8924F;
+    --gold-light:#D9B97A;
+    --stamp:#8B3A3A;
+    --teal:#2F6F62;
+    --radius:14px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{background:var(--gold-light);color:var(--cover-dark);}
+
+  /* ---------- progress bar ---------- */
+  .progress{position:fixed;top:0;left:0;width:100%;height:3px;background:transparent;z-index:60;}
+  .progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--stamp));transition:width .1s linear;}
+
+  /* ---------- hero / passport cover ---------- */
+  .hero{
+    background:
+      radial-gradient(circle at 85% 20%, rgba(184,146,79,0.12), transparent 45%),
+      linear-gradient(160deg, var(--cover) 0%, var(--cover-dark) 100%);
+    color:var(--paper);
+    padding:64px 24px 76px;
+    position:relative;
+    border-bottom:6px double var(--gold);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:14px;
+    border:1px solid rgba(217,185,122,0.35);
+    border-radius:18px;
+    pointer-events:none;
+  }
+  .hero-inner{
+    max-width:880px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    gap:28px;
+    flex-wrap:wrap;
+  }
+  .seal{flex:0 0 auto; filter:drop-shadow(0 2px 6px rgba(0,0,0,0.35));}
+  .hero-text{flex:1 1 280px;}
+  .eyebrow-hero{
+    text-transform:uppercase;
+    letter-spacing:.16em;
+    font-size:.72rem;
+    color:var(--gold-light);
+    margin:0 0 10px;
+    font-weight:600;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(2rem, 5.4vw, 3.1rem);
+    line-height:1.08;
+    margin:0 0 12px;
+    letter-spacing:-0.01em;
+  }
+  .hero-sub{
+    font-size:1rem;
+    color:#D9D2C0;
+    max-width:46ch;
+    line-height:1.55;
+    margin:0;
+  }
+  .hero-meta{
+    margin-top:22px;
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    font-size:.78rem;
+    color:var(--gold-light);
+    letter-spacing:.04em;
+  }
+  .hero-meta span{
+    border:1px solid rgba(217,185,122,0.4);
+    padding:5px 12px;
+    border-radius:999px;
+  }
+
+  /* ---------- sticky tab nav ---------- */
+  .tabs-wrap{
+    position:sticky; top:0; z-index:50;
+    background:rgba(248,244,233,0.95);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .tabs{
+    max-width:900px;
+    margin:0 auto;
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:10px 16px;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+  }
+  .tabs::-webkit-scrollbar{height:4px;}
+  .tabs::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px;}
+  .tab{
+    flex:0 0 auto;
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-family:'Inter',sans-serif;
+    font-size:.74rem;
+    font-weight:600;
+    letter-spacing:.02em;
+    padding:7px 13px;
+    border-radius:999px;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:all .2s ease;
+  }
+  .tab:hover{border-color:var(--gold); color:var(--cover);}
+  .tab.active{
+    background:var(--cover);
+    border-color:var(--cover);
+    color:var(--gold-light);
+  }
+
+  /* ---------- main content ---------- */
+  main{max-width:780px; margin:0 auto; padding:38px 18px 90px;}
+
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-bottom:16px;
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(31,42,36,0.04);
+  }
+
+  .card-header{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    background:none;
+    border:none;
+    text-align:left;
+    padding:18px 18px;
+    cursor:pointer;
+    font:inherit;
+    color:inherit;
+  }
+  .card-header:hover{background:var(--paper-deep);}
+
+  .stamp{
+    flex:0 0 auto;
+    width:50px; height:50px;
+    border-radius:50%;
+    border:2.5px double var(--stamp);
+    color:var(--stamp);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:1.05rem;
+    transform:rotate(-7deg);
+    opacity:.88;
+    mix-blend-mode:multiply;
+  }
+
+  .card-title-group{flex:1 1 auto; min-width:0;}
+  .eyebrow{
+    display:block;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:.65rem;
+    color:var(--gold);
+    font-weight:700;
+    margin-bottom:3px;
+  }
+  .card-title-group h2{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:1.28rem;
+    margin:0 0 2px;
+    color:var(--ink);
+  }
+  .uz-sub{
+    margin:0;
+    font-size:.85rem;
+    color:var(--muted);
+    font-style:italic;
+  }
+
+  .chev{
+    flex:0 0 auto;
+    font-family:'Fraunces',serif;
+    font-size:1.3rem;
+    color:var(--gold);
+    transition:transform .3s ease;
+    width:20px;
+    text-align:center;
+  }
+  .card-header[aria-expanded="true"] .chev{transform:rotate(45deg);}
+
+  .card-body{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .4s ease;
+  }
+  .card-body-inner{
+    padding:0 22px 26px 22px;
+    border-top:1px dashed var(--line);
+    padding-top:18px;
+  }
+
+  p{line-height:1.65; margin:0 0 12px;}
+  .card-body-inner > p:last-child{margin-bottom:0;}
+
+  h3.sub{
+    font-family:'Fraunces',serif;
+    font-size:1.02rem;
+    font-weight:600;
+    color:var(--teal);
+    margin:22px 0 10px;
+  }
+  .card-body-inner > h3.sub:first-child{margin-top:0;}
+
+  /* ---------- tables ---------- */
+  .table-wrap{overflow-x:auto; margin:6px 0 18px; border-radius:8px; border:1px solid var(--line);}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:.88rem;
+    background:var(--paper);
+  }
+  thead th{
+    background:var(--paper-deep);
+    color:var(--cover-dark);
+    text-transform:uppercase;
+    font-size:.66rem;
+    letter-spacing:.08em;
+    font-weight:700;
+    padding:10px 12px;
+    text-align:left;
+    border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  tbody td{
+    padding:9px 12px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(odd){background:rgba(184,146,79,0.045);}
+
+  .de{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--teal);
+    font-weight:500;
+    font-size:.85rem;
+  }
+  .uz{
+    color:var(--ink);
+  }
+
+  /* ---------- example boxes ---------- */
+  .example{
+    background:var(--paper-deep);
+    border-left:3px solid var(--gold);
+    border-radius:0 8px 8px 0;
+    padding:12px 16px;
+    margin:14px 0;
+    font-size:.92rem;
+  }
+  .example .de-line{font-family:'JetBrains Mono', monospace; color:var(--teal); display:block; margin-bottom:3px;}
+  .example .uz-line{color:var(--muted); font-style:italic; display:block;}
+
+  ul.plain{margin:0 0 14px; padding-left:20px;}
+  ul.plain li{margin-bottom:6px; line-height:1.55;}
+
+  .note{
+    font-size:.84rem;
+    color:var(--muted);
+    background:none;
+    border:1px dashed var(--line);
+    border-radius:8px;
+    padding:10px 14px;
+    margin:14px 0;
+  }
+  .note b{color:var(--stamp);}
+
+  /* ---------- summary card ---------- */
+  .summary{
+    background:var(--cover);
+    color:var(--paper);
+    border-radius:var(--radius);
+    padding:28px 24px;
+    margin-top:34px;
+    border:1px solid var(--cover-dark);
+  }
+  .summary h2{
+    font-family:'Fraunces',serif;
+    color:var(--gold-light);
+    margin:0 0 6px;
+    font-size:1.3rem;
+  }
+  .summary p.lead{color:#D9D2C0; margin-bottom:18px; font-size:.92rem;}
+  .summary .table-wrap{border-color:rgba(217,185,122,0.3);}
+  .summary table{background:transparent;}
+  .summary thead th{background:rgba(217,185,122,0.12); color:var(--gold-light); border-color:rgba(217,185,122,0.25);}
+  .summary tbody td{color:#EDE7D6; border-color:rgba(217,185,122,0.18);}
+  .summary tbody tr:nth-child(odd){background:rgba(255,255,255,0.03);}
+  .summary .de{color:#9FD8C8;}
+
+  footer{
+    text-align:center;
+    padding:36px 18px 50px;
+    color:var(--muted);
+    font-size:.82rem;
+  }
+  footer .de{display:inline; font-size:.82rem;}
+
+  @media (max-width:560px){
+    .hero{padding:46px 18px 56px;}
+    .hero-inner{gap:18px;}
+    .seal{width:60px; height:60px;}
+    main{padding:28px 12px 70px;}
+    .card-header{padding:15px 14px; gap:12px;}
+    .stamp{width:42px; height:42px; font-size:.92rem;}
+    .card-body-inner{padding:0 14px 20px 14px; padding-top:16px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <svg class="seal" width="84" height="84" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="54" fill="none" stroke="#D9B97A" stroke-width="2"/>
+      <circle cx="60" cy="60" r="45" fill="none" stroke="#D9B97A" stroke-width="1" stroke-dasharray="2 5"/>
+      <path d="M60 18 L68.5 51.5 L102 60 L68.5 68.5 L60 102 L51.5 68.5 L18 60 L51.5 51.5 Z" fill="#D9B97A" opacity="0.92"/>
+      <circle cx="60" cy="60" r="11" fill="#16332E" stroke="#D9B97A" stroke-width="2"/>
+    </svg>
+    <div class="hero-text">
+      <p class="eyebrow-hero">Sprachpass · Til daftari</p>
+      <h1>Deutsch — Nemis tili asoslari</h1>
+      <p class="hero-sub">Boshlang'ich daraja (A1) grammatikasi: fe'llar, olmoshlar, artikllar va kundalik suhbat qoliplari — sodda o'zbekcha tushuntirish bilan.</p>
+      <div class="hero-meta">
+        <span>11 ta mavzu</span>
+        <span>A1 daraja</span>
+        <span>Uzbekcha izoh</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" id="tabs" aria-label="Mavzular ro'yxati">
+    <button class="tab" data-target="sec1">01 · Sein/Haben</button>
+    <button class="tab" data-target="sec2">02 · Vorstellen</button>
+    <button class="tab" data-target="sec3">03 · Ism so'rash</button>
+    <button class="tab" data-target="sec4">04 · Hol-ahvol</button>
+    <button class="tab" data-target="sec5">05 · Olmoshlar</button>
+    <button class="tab" data-target="sec6">06 · Qayerdan/Qayerda</button>
+    <button class="tab" data-target="sec7">07 · Possessiv</button>
+    <button class="tab" data-target="sec8">08 · Das ist</button>
+    <button class="tab" data-target="sec9">09 · Der/Die/Das</button>
+    <button class="tab" data-target="sec10">10 · Yosh</button>
+    <button class="tab" data-target="sec11">11 · W-Fragen</button>
+  </nav>
+</div>
+
+<main>
+
+  <!-- 1 -->
+  <section class="card" id="sec1">
+    <button class="card-header" aria-expanded="true" aria-controls="sec1-body">
+      <span class="stamp">01</span>
+      <span class="card-title-group">
+        <span class="eyebrow">Lesson 01 / 11</span>
+        <h2>Sein &amp; Haben</h2>
+        <p class="uz-sub">Bo'lmoq va ega bo'lmoq fe'llari</p>
+      </span>
+      <span class="chev">+</span>
+    </button>
+    <div class="card-body" id="sec1-body">
+      <div class="card-body-inner">
+        <p>Bu ikkita fe'l nemis tilida eng ko'p ishlatiladigan fe'llar. Ularni yodlab olish shart, chunki noregulyar (qoidaga bo'ysunmaydigan) fe'llardir.</p>
+
+        <h3 class="sub">Sein — bo'lmoq</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Olmosh</th><th>Shakl</th><th>Tarjima</th></tr></thead>
+            <tbody>
+              <tr><td class="de">ich</td><td class="de">bin</td><td class="uz">men ...man</td></tr>
+              <tr><td class="de">du</td><td class="de">bist</td><td class="uz">sen ...san</td></tr>
+              <tr><td class="de">er/sie/es</td><td class="de">ist</td><td class="uz">u ...dir</td></tr>
+              <tr><td class="de">wir</td><td class="de">sind</td><td class="uz">biz ...miz</td></tr>
+              <tr><td class="de">ihr</td><td class="de">seid</td><td class="uz">siz ...siz</td></tr>
+              <tr><td class="de">sie/Sie</td><td class="de">sind</td><td class="uz">ular/Siz ...siz</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="example">
+          <span class="de-line">Ich bin Sardor. — Du bist müde.</span>
+          <span class="uz-line">Men Sardorman. — Sen charchagansan.</span>
+        </div>
+
+        <h3 class="sub">Haben — ega bo'lmoq</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Olmosh</th><th>Shakl</th><th>Tarjima</th></tr></thead>
+            <tbody>
+              <tr><td class="de">ich</td><td class="de">habe</td><td class="uz">menda bor</td></tr>
+              <tr><td class="de">du</td><td class="de">hast</td><td class="uz">senda bor</td></tr>
+              <tr><td class="de">er/sie/es</td><td class="de">hat</td><td class="uz">unda bor</td></tr>
+              <tr><td class="de">wir</td><td class="de">haben</td><td class="uz">bizda bor</td></tr>
+              <tr><td class="de">ihr</td><td class="de">habt</td><td class="uz">sizda bor</td></tr>
+              <tr><td class="de">sie/Sie</td><td class="de">haben</td><td class="uz">ularda/Sizda bor</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="example">
+          <span class="de-line">Ich habe ein Buch. — Hast du Zeit?</span>
+          <span class="uz-line">Mening kitobim bor. — Sening vaqting bormi?</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="card" id="sec2">
+    <button class="card-header" aria-expanded="false" aria-controls="sec2-body">
+      <span class="stamp">02</span>
+      <span class="card-title-group">
+        <span class="eyebrow">Lesson 02 / 11</span>
+        <h2>Sich vorstellen</h2>
+        <p class="uz-sub">O'zini tanishtirish</p>
+      </span>
+      <span class="chev">+</span>
+    </button>
+    <div class="card-body" id="sec2-body">
+      <div class="card-body-inner">
+        <p>O'zingizni tanishtirishda ishlatiladigan asosiy iboralar:</p>
+        <ul class="plain">
+          <li><span class="de">Ich heiße...</span> — <span class="uz">Mening ismim...</span></li>
+          <li><span class="de">Ich bin...</span> — <span class="uz">Men ...man</span></li>
+          <li><span class="de">Mein Name ist...</span> — <span class="uz">Mening ismim... (rasmiyroq)</span></li>
+          <li><span class="de">Ich komme aus...</span> — <span class="uz">Men ...dan kelganman</span></li>
+          <li><span class="de">Ich wohne in...</span> — <span class="uz">Men ...da yashayman</span></li>
+          <li><span class="de">Ich bin ... Jahre alt</span> — <span class="uz">Men ... yoshdaman</span></li>
+          <li><span class="de">Ich spreche...</span> — <span class="uz">Men ... tilida gaplashaman</span></li>
+          <li><span class="de">Das ist mein Freund.</span> — <span class="uz">Bu mening do'stim.</span></li>
+        </ul>
+        <h3 class="sub">To'liq misol monolog</h3>
+        <div class="example">
+          <span class="de-line">Hallo! Ich heiße Sardor. Ich komme aus Usbekistan und ich wohne in Taschkent. Ich bin 20 Jahre alt. Ich spreche Usbekisch, Russisch und ein bisschen Deutsch.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="card" id="sec3">
+    <button class="card-header" aria-expanded="false" aria-controls="sec3-body">
+      <span class="stamp">03</span>
+      <span class="card-title-group">
+        <span class="eyebrow">Lesson 03 / 11</span>
+        <h2>Ism / familiya so'rash</h2>
+        <p class="uz-sub">Savol berish va javob qaytarish</p>
+      </span>
+      <span class="chev">+</span>
+    </button>
+    <div class="card-body" id="sec3-body">
+      <div class="card-body-inner">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Savol</th><th>Tarjima</th><th>Javob</th></tr></thead>
+            <tbody>
+              <tr><td class="de">Wie heißt du?</td><td class="uz">Ismingiz nima? (norasmiy)</td><td class="de">Ich heiße Sardor.</td></tr>
+              <tr><td class="de">Wie heißen Sie?</td><td class="uz">Ismingiz nima? (rasmiy)</td><td class="de">Ich heiße Herr/Frau...</td></tr>
+              <tr><td class="de">Wie ist dein Name?</td><td class="uz">Ismingiz nima?</td><td class="de">Mein Name ist...</td></tr>
+              <tr><td class="de">Wie ist dein Nachname?</td><td class="uz">Familiyangiz nima?</td><td class="de">Mein Nachname ist...</td></tr>
+              <tr><td class="de">Wie schreibt man das?</td><td class="uz">Bu qanday yoziladi?</td><td class="de">Ich buchstabiere: S-A-R-D-O-R</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="card" id="sec4">
+    <button class="card-header" aria-expanded="false" aria-controls="sec4-body">
+      <span class="stamp">04</span>
+      <span class="card-title-group">
+        <span class="eyebrow">Lesson 04 / 11</span>
+        <h2>Hol-ahvol so'rash</h2>
+        <p class="uz-sub">Wie geht es dir?</p>
+      </span>
+      <span class="chev">+</span>
+    </button>
+    <div class="card-body" id="sec4-body">
+      <div class="card-body-inner">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Savol</th><th>Tarjima</th></tr></thead>
+            <tbody>
+              <tr><td class="de">Wie geht es dir?</td><td class="uz">Ahvoling qanday? (norasmiy)</td></tr>
+              <tr><td class="de">Wie geht es Ihnen?</td><td class="uz">Ahvolingiz qanday? (rasmiy)</td></tr>
+              <tr><td class="de">Wie geht's?</td><td class="uz">Qalaysan? (juda norasmiy)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="sub">Javoblar (yaxshidan yomonga qarab)</h3>
+        <ul class="plain">
+          <li><span class="de">Mir geht es sehr gut.</span> — <span class="uz">Men juda yaxshiman.</span></li>
+          <li><span class="de">Mir geht es gut, danke.</span> — <span class="uz">Yaxshiman, rahmat.</span></li>
+          <li><span class="de">Es geht.</span> — <span class="uz">Yomon emas / o'rtacha.</span></li>
+          <li><span class="de">Mir geht es nicht so gut.</span> — <span class="uz">Unchalik yaxshi emasman.</span></li>
+          <li><span class="de">Mir geht es schlecht.</span> — <span class="uz">Yomonman.</span></li>
+        </ul>
+        <div class="note"><b>Diqqat:</b> "mir" — menga, "dir" — senga degani (Dativ kelishigi). "Wie geht es dir?" so'zma-so'z "Senga qanday ketyapti?" degani. Javobdan keyin savol qaytarish: <span class="de">Und dir?</span> / <span class="de">Und Ihnen?</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="card" id="sec5">
+    <button class="card-header" aria-expanded="false" aria-controls="sec5-body">
+      <span class="stamp">05</span>
+      <span class="card-title-group">
+        <span class="eyebrow">Lesson 05 / 11</span>
+        <h2>Shaxs olmoshlari va kelishiklar</h2>
+        <p class="uz-sub">Personalpronomen — Nominativ, Akkusativ, Dativ</p>
+      </span>
+      <span class="chev">+</span>
+    </button>
+    <div class="card-body" id="sec5-body">
+      <div class="card-body-inner">
+        <h3 class="sub">Nominativ (kim?)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Olmosh</th><th>Tarjima</th></tr></thead>
+            <tbody>
+              <tr><td class="de">ich</td><td class="uz">men</td></tr>
+              <tr><td class="de">du</td><td class="uz">sen</td></tr>
+              <tr><td class="de">er</td><td class="uz">u (erkak)</td></tr>
+              <tr><td class="de">sie</td><td class="uz">u (ayol)</td></tr>
+              <tr><td class="de">es</td><td class="uz">u (neytral)</td></tr>
+              <tr><td class="de">wir</td><td class="uz">biz</td></tr>
+              <tr><td class="de">ihr</td><td class="uz">siz (ko'plik, norasmiy)</td></tr>
+              <tr><td class="de">sie</td><td class="uz">ular</td></tr>
+              <tr><td class="de">Sie</td><td class="uz">Siz (rasmiy)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub">Akkusativ (kimni?)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nominativ</th><th>Akkusativ</th><th>Misol</th></tr></thead>
+            <tbody>
+              <tr><td class="de">ich</td><td class="de">mich</td><td class="uz">Er sieht mich. (U meni ko'radi.)</td></tr>
+              <tr><td class="de">du</td><td class="de">dich</td><td class="uz">Ich liebe dich. (Men seni sevaman.)</td></tr>
+              <tr><td class="de">er</td><td class="de">ihn</td><td class="uz">Ich sehe ihn. (Men uni ko'raman.)</td></tr>
+              <tr><td class="de">sie</td><td class="de">sie</td><td class="uz">Ich kenne sie. (Men uni taniyman.)</td></tr>
+              <tr><td class="de">es</td><td class="de">es</td><td class="uz">Ich habe es. (Menda u bor.)</td></tr>
+              <tr><td class="de">wir</td><td class="de">uns</td><td class="uz">Sie hilft uns. (U bizga yordam beradi.)</td></tr>
+              <tr><td class="de">ihr</td><td class="de">euch</td><td class="uz">Ich rufe euch. (Men sizlarni chaqiraman.)</td></tr>
+              <tr><td class="de">sie/Sie</td><td class="de">sie/Sie</td><td class="uz">Ich treffe sie. (Men ular bilan uchrashaman.)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub">Dativ (kimga?)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nominativ</th><th>Dativ</th><th>Misol</th></tr></thead>
+            <tbody>
+              <tr><td class="de">ich</td><td class="de">mir</td><td class="uz">Das gefällt mir. (Bu menga yoqadi.)</td></tr>
+              <tr><td class="de">du</td><td class="de">dir</td><td class="uz">Wie geht es dir?</td></tr>
+              <tr><td class="de">er</td><td class="de">ihm</td><td class="uz">Ich gebe ihm das Buch.</td></tr>
+              <tr><td class="de">sie</td><td class="de">ihr</td><td class="uz">Ich helfe ihr.</td></tr>
+              <tr><td class="de">wir</td><td class="de">uns</td><td class="uz">Das gehört uns.</td></tr>
+              <tr><td class="de">ihr</td><td class="de">euch</td><td class="uz">Ich sage euch das.</td></tr>
+              <tr><td class="de">sie/Sie</td><td class="de">ihnen/Ihnen</td><td class="uz">Ich danke Ihnen.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="card" id="sec6">
+    <button class="card-header" aria-expanded="false" aria-controls="sec6-body">
+      <span class="stamp">06</span>
+      <span class="card-title-group">
+        <span class="eyebrow">Lesson 06 / 11</span>
+        <h2>Qayerdanligini / qayerdaligini so'rash</h2>
+        <p class="uz-sub">Woher? va Wo?</p>
+      </span>
+      <span class="chev">+</span>
+    </button>
+    <div class="card-body" id="sec6-body">
+      <div class="card-body-inner">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Savol</th><th>Tarjima</th><th>Javob</th></tr></thead>
+            <tbody>
+              <tr><td class="de">Woher kommst du?</td><td class="uz">Qayerdan kelgansan?</td><td class="de">Ich komme aus Usbekistan.</td></tr>
+              <tr><td class="de">Woher bist du?</td><td class="uz">Qayerliksan?</td><td class="de">Ich bin aus Taschkent.</td></tr>
+              <tr><td class="de">Wo wohnst du?</td><td class="uz">Qayerda yashaysan?</td><td class="de">Ich wohne in Taschkent.</td></tr>
+              <tr><td class="de">Wo bist du geboren?</td><td class="uz">Qayerda tug'ilgansan?</td><td class="de">Ich bin in Taschkent geboren.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note"><b>Diqqat:</b> <span class="de">aus</span> — biror joydan kelib chiqish (mamlakat/shahar) uchun, <span class="de">in</span> — hozir qayerda yashash uchun ishlatiladi.<br>Woher? → aus + joy (<span class="de">Aus Usbekistan</span>) · Wo? → in + joy (<span class="de">In Taschkent</span>)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="card" id="sec7">
+    <button class="card-header" aria-expanded="false" aria-controls="sec7-body">
+      <span class="stamp">07</span>
+      <span class="card-title-group">
+        <span class="eyebrow">Lesson 07 / 11</span>
+        <h2>Possessivpronomen</h2>
+        <p class="uz-sub">Egalik olmoshlari</p>
+      </span>
+      <span class="chev">+</span>
+    </button>
+    <div class="card-body" id="sec7-body">
+      <div class="card-body-inner">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Olmosh</th><th>der</th><th>die</th><th>das</th><th>ko'plik (die)</th></tr></thead>
+            <tbody>
+              <tr><td class="uz">ich (mening)</td><td class="de">mein</td><td class="de">meine</td><td class="de">mein</td><td class="de">meine</td></tr>
+              <tr><td class="uz">du (sening)</td><td class="de">dein</td><td class="de">deine</td><td class="de">dein</td><td class="de">deine</td></tr>
+              <tr><td class="uz">er (uning, erkak)</td><td class="de">sein</td><td class="de">seine</td><td class="de">sein</td><td class="de">seine</td></tr>
+              <tr><td class="uz">sie (uning, ayol)</td><td class="de">ihr</td><td class="de">ihre</td><td class="de">ihr</td><td class="de">ihre</td></tr>
+              <tr><td class="uz">es (uning)</td><td class="de">sein</td><td class="de">seine</td><td class="de">sein</td><td class="de">seine</td></tr>
+              <tr><td class="uz">wir (bizning)</td><td class="de">unser</td><td class="de">unsere</td><td class="de">unser</td><td class="de">unsere</td></tr>
+              <tr><td class="uz">ihr (sizning)</td><td class="de">euer</td><td class="de">eure</td><td class="de">euer</td><td class="de">eure</td></tr>
+              <tr><td class="uz">sie (ularning)</td><td class="de">ihr</td><td class="de">ihre</td><td class="de">ihr</td><td class="de">ihre</td></tr>
+              <tr><td class="uz">Sie (Sizning)</td><td class="de">Ihr</td><td class="de">Ihre</td><td class="de">Ihr</td><td class="de">Ihre</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="sub">Misollar</h3>
+        <ul class="plain">
+          <li><span class="de">Das ist mein Bruder.</span> — <span class="uz">Bu mening akam.</span></li>
+          <li><span class="de">Das ist meine Schwester.</span> — <span class="uz">Bu mening singlim.</span></li>
+          <li><span class="de">Das ist sein Auto.</span> — <span class="uz">Bu uning mashinasi (erkak haqida).</span></li>
+          <li><span class="de">Das ist ihre Tasche.</span> — <span class="uz">Bu uning sumkasi (ayol haqida).</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="card" id="sec8">
+    <button class="card-header" aria-expanded="false" aria-controls="sec8-body">
+      <span class="stamp">08</span>
+      <span class="card-title-group">
+        <span class="eyebrow">Lesson 08 / 11</span>
+        <h2>Das ist / Das sind</h2>
+        <p class="uz-sub">Ko'rsatish va tanishtirish</p>
+      </span>
+      <span class="chev">+</span>
+    </button>
+    <div class="card-body" id="sec8-body">
+      <div class="card-body-inner">
+        <p><span class="de">Das</span> — bu/shu degan ma'noni anglatadi va biror narsani ko'rsatish yoki tanishtirish uchun ishlatiladi. Jinsiga (der/die/das) qaramay har doim <span class="de">das</span> ishlatiladi, lekin fe'l ko'plik bo'lsa o'zgaradi.</p>
+        <ul class="plain">
+          <li><span class="de">Das ist</span> + birlik — <span class="uz">Bu ...</span><br><span class="de">Das ist mein Vater.</span> <span class="uz">(Bu mening otam.)</span></li>
+          <li><span class="de">Das sind</span> + ko'plik — <span class="uz">Bular ...</span><br><span class="de">Das sind meine Eltern.</span> <span class="uz">(Bular mening ota-onam.)</span></li>
+        </ul>
+        <div class="note">Inkor qilish uchun: <span class="de">Das ist kein/keine...</span> (Bu ... emas)<br><span class="de">Das ist kein Hund, das ist eine Katze.</span> <span class="uz">(Bu it emas, bu mushuk.)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="card" id="sec9">
+    <button class="card-header" aria-expanded="false" aria-controls="sec9-body">
+      <span class="stamp">09</span>
+      <span class="card-title-group">
+        <span class="eyebrow">Lesson 09 / 11</span>
+        <h2>Der, Die, Das, Die</h2>
+        <p class="uz-sub">Maskulin, Feminin, Neutral, Ko'plik</p>
+      </span>
+      <span class="chev">+</span>
+    </button>
+    <div class="card-body" id="sec9-body">
+      <div class="card-body-inner">
+        <p>Nemis tilida har bir ot ma'lum bir jinsga ega bo'ladi va buni yodlab olish kerak — qoida ko'pincha yo'q.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Jins</th><th>Artikl</th><th>Misollar</th></tr></thead>
+            <tbody>
+              <tr><td class="uz">Maskulin</td><td class="de">der</td><td class="de">der Mann, der Tisch, der Hund</td></tr>
+              <tr><td class="uz">Feminin</td><td class="de">die</td><td class="de">die Frau, die Lampe, die Katze</td></tr>
+              <tr><td class="uz">Neutral</td><td class="de">das</td><td class="de">das Kind, das Buch, das Auto</td></tr>
+              <tr><td class="uz">Ko'plik</td><td class="de">die</td><td class="de">die Männer, die Frauen, die Kinder</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="sub">Foydali maslahatlar</h3>
+        <ul class="plain">
+          <li>Insonlar ko'pincha jinsiga mos keladi: <span class="de">der Mann</span> (erkak), <span class="de">die Frau</span> (ayol)</li>
+          <li><span class="de">-e</span> bilan tugaydigan ko'p so'zlar feminin: <span class="de">die Lampe, die Tasche</span></li>
+          <li><span class="de">-chen</span> va <span class="de">-lein</span> bilan tugaydigan so'zlar har doim neytral: <span class="de">das Mädchen, das Fräulein</span></li>
+          <li>Yangi so'z o'rganganda, artiklni ham birga yodlash kerak (masalan: "der Tisch", faqat "Tisch" emas)</li>
+        </ul>
+        <h3 class="sub">Noaniq artikllar (ein/eine)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Jins</th><th>Noaniq artikl</th><th>Misol</th></tr></thead>
+            <tbody>
+              <tr><td class="uz">Maskulin</td><td class="de">ein</td><td class="de">ein Mann</td></tr>
+              <tr><td class="uz">Feminin</td><td class="de">eine</td><td class="de">eine Frau</td></tr>
+              <tr><td class="uz">Neutral</td><td class="de">ein</td><td class="de">ein Kind</td></tr>
+              <tr><td class="uz">Ko'plik</td><td class="de">—</td><td class="de">Kinder</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="card" id="sec10">
+    <button class="card-header" aria-expanded="false" aria-controls="sec10-body">
+      <span class="stamp">10</span>
+      <span class="card-title-group">
+        <span class="eyebrow">Lesson 10 / 11</span>
+        <h2>Yoshni so'rash</h2>
+        <p class="uz-sub">Wie alt bist du?</p>
+      </span>
+      <span class="chev">+</span>
+    </button>
+    <div class="card-body" id="sec10-body">
+      <div class="card-body-inner">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Savol</th><th>Tarjima</th></tr></thead>
+            <tbody>
+              <tr><td class="de">Wie alt bist du?</td><td class="uz">Necha yoshdasan? (norasmiy)</td></tr>
+              <tr><td class="de">Wie alt sind Sie?</td><td class="uz">Necha yoshdasiz? (rasmiy)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="example">
+          <span class="de-line">Ich bin [son] Jahre alt. — z.B. Ich bin 20 Jahre alt.</span>
+          <span class="uz-line">Men [son] yoshdaman. — Masalan: Men 20 yoshdaman.</span>
+        </div>
+        <div class="note"><b>Diqqat:</b> Nemis tilida yosh <span class="de">sein</span> (bo'lmoq) fe'li bilan ifodalanadi, <span class="de">haben</span> (ega bo'lmoq) bilan emas — bu o'zbek tilidan farq qiladi. Nemischada so'zma-so'z "men 20 yoshman" deyiladi.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="card" id="sec11">
+    <button class="card-header" aria-expanded="false" aria-controls="sec11-body">
+      <span class="stamp">11</span>
+      <span class="card-title-group">
+        <span class="eyebrow">Lesson 11 / 11</span>
+        <h2>W-Fragen</h2>
+        <p class="uz-sub">Savol so'zlari</p>
+      </span>
+      <span class="chev">+</span>
+    </button>
+    <div class="card-body" id="sec11-body">
+      <div class="card-body-inner">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>So'z</th><th>Ma'no</th><th>Misol</th></tr></thead>
+            <tbody>
+              <tr><td class="de">Wer?</td><td class="uz">Kim?</td><td class="de">Wer ist das?</td></tr>
+              <tr><td class="de">Was?</td><td class="uz">Nima?</td><td class="de">Was ist das?</td></tr>
+              <tr><td class="de">Wo?</td><td class="uz">Qayerda?</td><td class="de">Wo wohnst du?</td></tr>
+              <tr><td class="de">Woher?</td><td class="uz">Qayerdan?</td><td class="de">Woher kommst du?</td></tr>
+              <tr><td class="de">Wohin?</td><td class="uz">Qayerga?</td><td class="de">Wohin gehst du?</td></tr>
+              <tr><td class="de">Wann?</td><td class="uz">Qachon?</td><td class="de">Wann kommst du?</td></tr>
+              <tr><td class="de">Warum?</td><td class="uz">Nima uchun?</td><td class="de">Warum lernst du Deutsch?</td></tr>
+              <tr><td class="de">Wie?</td><td class="uz">Qanday?</td><td class="de">Wie geht es dir?</td></tr>
+              <tr><td class="de">Wie viel?</td><td class="uz">Qancha? (sanoqsiz)</td><td class="de">Wie viel kostet das?</td></tr>
+              <tr><td class="de">Wie viele?</td><td class="uz">Nechta? (sanoqli)</td><td class="de">Wie viele Bücher hast du?</td></tr>
+              <tr><td class="de">Welche/r/s?</td><td class="uz">Qaysi?</td><td class="de">Welches Buch liest du?</td></tr>
+              <tr><td class="de">Wie lange?</td><td class="uz">Qancha vaqt?</td><td class="de">Wie lange wohnst du hier?</td></tr>
+              <tr><td class="de">Wie oft?</td><td class="uz">Necha marta?</td><td class="de">Wie oft lernst du Deutsch?</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note"><b>Gap tuzilishi qoidasi:</b> W-so'roq so'zi har doim gapning birinchi o'rnida, undan keyin fe'l keladi.<br>Struktura: W-so'z + fe'l + ega + qolgan qism<br><span class="de">Wo wohnst du?</span> · <span class="de">Woher kommt er?</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- summary -->
+  <div class="summary">
+    <h2>Qisqacha xulosa</h2>
+    <p class="lead">Shu beshta savol-javob qolipini yod olsangiz, har qanday tanishuv suhbatini boshlay olasiz.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Mavzu</th><th>Asosiy so'roq</th><th>Asosiy javob qolipi</th></tr></thead>
+        <tbody>
+          <tr><td>Ism</td><td class="de">Wie heißt du?</td><td class="de">Ich heiße...</td></tr>
+          <tr><td>Ahvol</td><td class="de">Wie geht es dir?</td><td class="de">Mir geht es gut.</td></tr>
+          <tr><td>Yosh</td><td class="de">Wie alt bist du?</td><td class="de">Ich bin ... Jahre alt.</td></tr>
+          <tr><td>Kelib chiqish</td><td class="de">Woher kommst du?</td><td class="de">Ich komme aus...</td></tr>
+          <tr><td>Yashash joyi</td><td class="de">Wo wohnst du?</td><td class="de">Ich wohne in...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <span class="de">Viel Erfolg!</span> — Omad yor bo'lsin · Sprachpass
+</footer>
+
+<script>
+  // ---- accordion ----
+  document.querySelectorAll('.card-header').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var body = document.getElementById(btn.getAttribute('aria-controls'));
+      btn.setAttribute('aria-expanded', String(!expanded));
+      body.style.maxHeight = expanded ? null : (body.scrollHeight + 'px');
+    });
+  });
+
+  // open first section on load
+  window.addEventListener('load', function(){
+    var firstBody = document.getElementById('sec1-body');
+    firstBody.style.maxHeight = firstBody.scrollHeight + 'px';
+  });
+
+  // ---- tab nav: scroll + open target section ----
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var id = tab.getAttribute('data-target');
+      var section = document.getElementById(id);
+      var header = section.querySelector('.card-header');
+      var body = document.getElementById(id + '-body');
+      if (header.getAttribute('aria-expanded') !== 'true'){
+        header.setAttribute('aria-expanded', 'true');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+      section.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  // ---- active tab on scroll (IntersectionObserver) ----
+  var sections = document.querySelectorAll('.card');
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting){
+        var id = entry.target.id;
+        tabs.forEach(function(t){
+          t.classList.toggle('active', t.getAttribute('data-target') === id);
+        });
+      }
+    });
+  }, {rootMargin:'-30% 0px -55% 0px', threshold:0});
+  sections.forEach(function(s){ observer.observe(s); });
+
+  // ---- scroll progress bar ----
+  var progressBar = document.getElementById('progressBar');
+  function updateProgress(){
+    var scrollTop = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+</script>
+
+</body>
+</html>
